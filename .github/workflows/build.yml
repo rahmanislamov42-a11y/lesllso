@@ -20,14 +20,36 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Find and extract project ZIP
+        run: |
+          ZIP=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "ZIP file not found"
+            exit 1
+          fi
+          mkdir project
+          unzip -q "$ZIP" -d project
+          echo "Project files:"
+          find project -maxdepth 3 -type f | head -50
+
+      - name: Locate Gradle project
+        run: |
+          GRADLEW=$(find project -name gradlew -type f | head -n 1)
+          if [ -z "$GRADLEW" ]; then
+            echo "gradlew not found inside ZIP"
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$GRADLEW")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
       - name: Build APK
         run: |
+          cd "$PROJECT_DIR"
           chmod +x gradlew
-          yes | sdkmanager --licenses || true
           ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: HonorLessonWidget
-          path: app/build/outputs/apk/debug/*.apk
+          path: project/**/app/build/outputs/apk/debug/*.apk
