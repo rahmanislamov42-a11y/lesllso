@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
@@ -8,7 +7,7 @@
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <receiver
-            android:name=".LessonWidgetProvider"
+            android:name="com.example.honorlessonwidget.LessonWidgetProvider"
             android:exported="true">
 
             <intent-filter>
@@ -18,7 +17,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/lesson_widget_info" />
-
         </receiver>
 
     </application>
