@@ -1,11 +1,10 @@
-
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="#D91A1A1A">
+    android:background="#1A1A1A">
 
     <TextView
         android:id="@+id/lesson_label"
@@ -13,8 +12,7 @@
         android:layout_height="wrap_content"
         android:text="СЛЕДУЮЩИЙ УРОК"
         android:textColor="#AAAAAA"
-        android:textSize="10sp"
-        android:letterSpacing="0.12" />
+        android:textSize="10sp" />
 
     <TextView
         android:id="@+id/lesson_name"
@@ -32,7 +30,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="08:30 — 09:15"
         android:textColor="#DDDDDD"
         android:textSize="14sp" />
 
@@ -41,7 +38,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Кабинет 29"
         android:textColor="#999999"
         android:textSize="12sp" />
 
